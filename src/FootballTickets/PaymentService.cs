@@ -7,7 +7,7 @@ public interface IPaymentService
     PaymentStatus GetStatus(int operationId);
 }
 
-// Имитирует внешний платёжный сервис. Никаких сетевых запросов и настоящих денег.
+// Имитирует внешний платёжный сервис
 public class DemoPaymentService : IPaymentService
 {
     public PaymentStatus NextResult { get; set; } = PaymentStatus.Succeeded;

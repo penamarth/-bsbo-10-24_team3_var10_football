@@ -2,7 +2,7 @@ using FootballTickets.PaymentProcessing;
 
 namespace FootballTickets;
 
-public enum PaymentKind { Charge, Payout }
+public enum PaymentKind { Charge, Payout } //charge - списание у покупатея, payout - возврат 
 public enum PaymentStatus { Prepared, Succeeded, Declined, Unknown }
 
 public class Payment
@@ -11,7 +11,7 @@ public class Payment
     public decimal Amount { get; }
     public PaymentKind Kind { get; }
     public PaymentStatus Status { get; private set; } = PaymentStatus.Prepared;
-
+//  prepared - Операция создана, но ещё не отправлена
     public Payment(int id, decimal amount, PaymentKind kind)
     {
         Console.WriteLine($"Payment: операция {id}, {kind}, сумма {amount}");
@@ -25,9 +25,14 @@ public class Payment
         Console.WriteLine($"Payment.Process({Id})");
         // Одна попытка отправляется только один раз, даже если её вызвали повторно.
         if (Status != PaymentStatus.Prepared) return Status;
-        Status = Kind == PaymentKind.Charge
-            ? service.ProcessPayment(Id, Amount)
-            : service.ProcessPayout(Id, Amount);
+        if (Kind == PaymentKind.Charge)
+        {
+            Status = service.ProcessPayment(Id, Amount);
+        }
+        else
+        {
+            Status = service.ProcessPayout(Id, Amount);
+        }
         return Status;
     }
 

@@ -66,7 +66,7 @@ public class StadiumLayout : ILayoutPrototype
         Console.WriteLine("StadiumLayout.Clone() — Прототип");
         var copy = new StadiumLayout(sectors, neighbours);
         copy.closedSectors.UnionWith(closedSectors);
-        // Копия является черновиком следующего матча; её можно настроить до публикации.
+        // Копия является черновиком следующего матча, её можно настроить до публикации. (не копируем frozen)
         return copy;
     }
 
@@ -76,7 +76,7 @@ public class StadiumLayout : ILayoutPrototype
         return sectors.Any(pair => pair.Value.Contains(seatId) && !closedSectors.Contains(pair.Key));
     }
 
-    public bool AreAdjacent(int firstId, int secondId)
+    public bool AreAdjacent(int firstId, int secondId) //являются ли два места соседними
     {
         Console.WriteLine($"StadiumLayout.AreAdjacent({firstId}, {secondId})");
         return neighbours.TryGetValue(firstId, out var adjacent) && adjacent.Contains(secondId);
@@ -169,8 +169,14 @@ public class Stadium
     public Match GetMatch(int matchId)
     {
         Console.WriteLine($"Stadium.GetMatch({matchId})");
-        return matches.FirstOrDefault(match => match.Id == matchId)
-            ?? throw new InvalidOperationException("Матч не найден.");
+        var result = matches.FirstOrDefault(match => match.Id == matchId);
+
+        if (result == null)
+        {
+            throw new InvalidOperationException("Матч не найден.");
+        }
+
+        return result;
     }
 
     public Seat GetSeat(int seatId)
@@ -353,7 +359,7 @@ public class Stadium
     public void ExpireAllocations(DateTime now)
     {
         Console.WriteLine("Stadium.ExpireAllocations()");
-        // В учебной программе время проверяется при обращениях, без фонового таймера.
+        // время проверяется при обращениях, без фонового таймера.
         var expiredBuyouts = buyouts.Where(pair => allocations.Any(a =>
             a.OwnerType == AllocationOwner.Sale && a.OwnerId == pair.Key && !a.PaymentId.HasValue &&
             a.ExpiresAt <= now)).ToList();

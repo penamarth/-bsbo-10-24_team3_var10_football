@@ -46,7 +46,7 @@ public static class Program
                 [1] = [2], [2] = [1], [3] = [4], [4] = [3],
                 [5] = [6], [6] = [5], [7] = [8], [8] = [7]
             });
-        // Между креслами 2 и 3 есть проход, хотя их номера последовательные.
+        // Между креслами 2 и 3 есть проход, хотя их номера последовательные. [1] [2]   ПРОХОД   [3] [4]
         var stadium = new Stadium(1, "Арена", seats, template);
         var stadiumRepository = new StadiumRepository();
         stadiumRepository.Save(stadium);
@@ -228,6 +228,6 @@ public static class Program
         Assert(subscription.Status == DocumentStatus.Refunded && IsFree(101, 5) && IsFree(102, 5),
             "Возврат абонемента освобождает место на всех включённых матчах");
 
-        Console.WriteLine($"\n========== ВСЕ ТЕСТЫ ПРОЙДЕНЫ: {checks} проверок ==========\n");
+        Console.WriteLine($"\n========== ТЕСТЫ ПРОЙДЕНЫ: {checks} проверок ==========\n");
     }
 }
